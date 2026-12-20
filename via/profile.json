@@ -1,0 +1,37 @@
+{
+  "board": "Keychron K10 Max ANSI RGB",
+  "layers": ["Mac", "Mac Fn", "Windows", "Windows Fn"],
+  "reserved": [[0, 19], [3, 13]],
+  "bindings": [
+    ["Screen",       0, 14, "Print",             "Transparent",      "Print",             "Transparent"],
+    ["Mic",          0, 15, "Ctrl+F19",          "CapsLock",         "Ctrl+F19",          "CapsLock"],
+    ["Lighting",     0, 16, "F18",               "RGB toggle",       "RGB next",          "RGB toggle"],
+    ["Caps Lock",    3,  0, "Ctrl+F19",          "CapsLock",         "Ctrl+F19",          "CapsLock"],
+    ["E",            2,  3, "E",                 "Ctrl+Alt+GUI+E",   "E",                 "Ctrl+Alt+GUI+E"],
+    ["S",            3,  2, "S",                 "Ctrl+Alt+S",       "S",                 "Ctrl+Alt+S"],
+    ["N",            4,  7, "N",                 "Transparent",      "N",                 "Transparent"],
+    ["Clear",        1, 17, "Ctrl+Alt+N",        "NumLock",          "Ctrl+Alt+N",        "NumLock"],
+    ["Keypad /",     1, 18, "Ctrl+Alt+Shift+N",  "KPDivide",         "Ctrl+Alt+Shift+N",  "KPDivide"],
+    ["Keypad *",     1, 19, "Ctrl+Alt+J",        "Ctrl+Alt+GUI+K",   "Ctrl+Alt+J",        "Ctrl+Alt+GUI+K"],
+    ["Keypad -",     3, 14, "Ctrl+Alt+Shift+O",  "Ctrl+Alt+Shift+F", "Ctrl+Alt+Shift+O",  "Ctrl+Alt+Shift+F"],
+    ["Keypad +",     3, 15, "Ctrl+Alt+Shift+B",  "KPPlus",           "Ctrl+Alt+Shift+B",  "KPPlus"],
+    ["Keypad 0",     5, 18, "Ctrl+F19",          "Ctrl+Alt+GUI+N",    "Ctrl+F19",          "Ctrl+Alt+GUI+N"],
+    ["Keypad 7",     2, 17, "Alt+7",             "Ctrl+Alt+7",       "Alt+7",             "Ctrl+Alt+7"],
+    ["Keypad 8",     2, 18, "Sequence",          "Ctrl+Space",       "Sequence",          "Ctrl+Space"],
+    ["Keypad 9",     2, 19, "Ctrl+Alt+Y",        "Ctrl+Alt+Shift+Y", "Ctrl+Alt+Y",        "Ctrl+Alt+Shift+Y"],
+    ["Keypad 4",     3, 17, "Alt+4",             "Ctrl+Alt+4",       "Alt+4",             "Ctrl+Alt+4"],
+    ["Keypad 5",     3, 18, "Alt+5",             "Ctrl+Alt+5",       "Alt+5",             "Ctrl+Alt+5"],
+    ["Keypad 6",     3, 19, "Alt+6",             "Ctrl+Alt+6",       "Alt+6",             "Ctrl+Alt+6"],
+    ["Keypad 1",     4, 17, "Alt+1",             "Ctrl+Alt+1",       "Alt+1",             "Ctrl+Alt+1"],
+    ["Keypad 2",     4, 18, "Alt+2",             "Ctrl+Alt+2",       "Alt+2",             "Ctrl+Alt+2"],
+    ["Keypad 3",     4, 19, "F24",               "Ctrl+Alt+3",       "F24",               "Ctrl+Alt+3"]
+  ],
+  "sequence": {
+    "slot": 8,
+    "events": [
+      ["down", "Ctrl"], ["tap", "Space"], ["up", "Ctrl"],
+      ["wait_ms", 1000],
+      ["down", "GUI"], ["tap", "D"], ["up", "GUI"]
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+[Unit]
+Description=Starcoil wide zero dictation indicator
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/python3 -IB %h/personal-jobs/apps/starcoil-talk-light/talk_light.py
+Restart=on-failure
+RestartSec=3
+UMask=0177
+LimitCORE=0
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX
+
+[Install]
+WantedBy=graphical-session.target

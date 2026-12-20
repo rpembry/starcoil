@@ -1,0 +1,35 @@
+diff --git a/quantum/via.c b/quantum/via.c
+index 1bc49fa..1600b3f 100644
+--- a/quantum/via.c
++++ b/quantum/via.c
+@@ -33,6 +33,12 @@
+ #include "wait.h"
+ #include "version.h" // for QMK_BUILDDATE used in EEPROM magic
+ 
++// Modified 2026-12-20 by Starcoil contributors. Keep a stable layout tag
++// for compatible EEPROM data while reporting the current firmware version.
++#ifndef VIA_EEPROM_LAYOUT_DATE
++#    define VIA_EEPROM_LAYOUT_DATE QMK_BUILDDATE
++#endif
++
+ #if defined(AUDIO_ENABLE)
+ #    include "audio.h"
+ #endif
+@@ -60,7 +66,7 @@
+ // Can be called in an overriding via_init_kb() to test if keyboard level code usage of
+ // EEPROM is invalid and use/save defaults.
+ bool via_eeprom_is_valid(void) {
+-    char *  p      = QMK_BUILDDATE; // e.g. "2019-11-05-11:29:54"
++    const char *p  = VIA_EEPROM_LAYOUT_DATE; // e.g. "2019-11-05-11:29:54"
+     uint8_t magic0 = ((p[2] & 0x0F) << 4) | (p[3] & 0x0F);
+     uint8_t magic1 = ((p[5] & 0x0F) << 4) | (p[6] & 0x0F);
+     uint8_t magic2 = ((p[8] & 0x0F) << 4) | (p[9] & 0x0F);
+@@ -71,7 +77,7 @@ bool via_eeprom_is_valid(void) {
+ // Sets VIA/keyboard level usage of EEPROM to valid/invalid
+ // Keyboard level code (eg. via_init_kb()) should not call this
+ void via_eeprom_set_valid(bool valid) {
+-    char *  p      = QMK_BUILDDATE; // e.g. "2019-11-05-11:29:54"
++    const char *p  = VIA_EEPROM_LAYOUT_DATE; // e.g. "2019-11-05-11:29:54"
+     uint8_t magic0 = ((p[2] & 0x0F) << 4) | (p[3] & 0x0F);
+     uint8_t magic1 = ((p[5] & 0x0F) << 4) | (p[6] & 0x0F);
+     uint8_t magic2 = ((p[8] & 0x0F) << 4) | (p[9] & 0x0F);

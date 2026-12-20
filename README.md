@@ -2,7 +2,7 @@
 
 **[MIT](LICENSE-MIT)** for independent tools and profiles · **[GPL-2.0-or-later](LICENSE-GPL)** for QMK firmware and its native tests
 
-[Stardoc](https://stardoc.synaptogenesis.dev/) · [Licenses by component](LICENSING.md) · [Credits](ATTRIBUTION.md) · [Adding GPL modules](CONTRIBUTING.md) · [Linux voice control](host/linux/README.md)
+[Starcoil on Stardoc](https://stardoc.synaptogenesis.dev/starcoil/) · [Licenses by component](LICENSING.md) · [Credits](ATTRIBUTION.md) · [Adding GPL modules](CONTRIBUTING.md) · [Linux voice control](host/linux/README.md)
 
 A modular QMK keymap and optional VIA controls for the **Keychron K10 Max ANSI RGB**. Circle moves the board between USB and its 2.4 GHz receiver. Triangle silences the switches while changing a cap. The dedicated screenshot key adapts to the link. Three example text shortcuts keep their case when a modifier is held.
 

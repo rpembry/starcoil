@@ -2,7 +2,7 @@
 
 **Starcoil · December 20, 2026**
 
-This is a modification of the Keychron K10 Max ANSI RGB VIA keymap. The firmware is based on [Keychron’s QMK fork at 666862c](https://github.com/Keychron/qmk_firmware/tree/666862cb8123b64a6b96718d739c6203ad99031f) and [QMK Firmware](https://github.com/qmk/qmk_firmware). The original notices and the [upstream GPL text](LICENSES/GPL-2.0-or-later.txt) are retained. The QMK-derived firmware has a copyleft license. This distribution makes no claim that the firmware is MIT-licensed.
+This is a modification of the Keychron K10 Max ANSI RGB VIA keymap. The firmware is based on [Keychron’s QMK fork at 666862c](https://github.com/Keychron/qmk_firmware/tree/666862cb8123b64a6b96718d739c6203ad99031f) and [QMK Firmware](https://github.com/qmk/qmk_firmware). The original notices and the [upstream GPL text](LICENSE-GPL) are retained. The QMK-derived firmware has a copyleft license. This distribution makes no claim that the firmware is MIT-licensed.
 
 | Upstream work | Credit and license | Changes in this distribution |
 | --- | --- | --- |
@@ -20,4 +20,4 @@ The pinned Keychron checkout selects ChibiOS commit `86a3ed9baf621c19b72fdcd7429
 
 ## Other work
 
-Original standalone tools, profile data, documentation and the Linux adapter use [MIT](LICENSES/MIT.txt). No code or assets from the third-party design survey were imported. Wispr Flow and Keychron are third-party products. The adapter targets the observed D-Bus interface and contains no vendor software. See [the license map](LICENSE) and [module and release rules](CONTRIBUTING.md).
+Original standalone tools, profile data, documentation and the Linux adapter use [MIT](LICENSE-MIT). No code or assets from the third-party design survey were imported. Wispr Flow and Keychron are third-party products. The adapter targets the observed D-Bus interface and contains no vendor software. See [the license map](LICENSING.md) and [module and release rules](CONTRIBUTING.md).

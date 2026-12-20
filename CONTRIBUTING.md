@@ -1,6 +1,6 @@
 # Contributing to Starcoil
 
-[License map](LICENSE) · [Credits](ATTRIBUTION.md) · [Firmware modules](firmware/keymap/hooks.h)
+[Licenses by component](LICENSING.md) · [Credits](ATTRIBUTION.md) · [Firmware modules](firmware/keymap/hooks.h)
 
 ## Choose a home for the change
 
@@ -10,7 +10,7 @@
 
 ## Record the source before merging
 
-For each imported file or component, record the upstream URL, author, copyright notice, immutable revision, source and destination paths, SPDX expression, applicable exceptions, notices, changes and date in [ATTRIBUTION.md](ATTRIBUTION.md). Add its exact license text under `LICENSES/` and a path-specific entry to [LICENSE](LICENSE). Check each source file and its dependencies. Preserve any required notices and mark modifications in the changed files. Do not import material with missing or unclear permission.
+For each imported file or component, record the upstream URL, author, copyright notice, immutable revision, source and destination paths, SPDX expression, applicable exceptions, notices, changes and date in [ATTRIBUTION.md](ATTRIBUTION.md). Include the exact license text for any new license and add a path-specific entry to [LICENSING.md](LICENSING.md). Keep the two current license texts at the repository root. Use `docs/reference/` for license texts that apply only to external dependencies. Check each source file and its dependencies. Preserve any required notices and mark modifications in the changed files. Do not import material with missing or unclear permission.
 
 Wire the module into the existing hooks and add a test. Rebuild from the pinned sources and compare program ranges separately from device settings. Keep the explicit allowlist current. Exclude raw exports, private macros, personal text replacements, signed-in application data, recordings and user configuration.
 

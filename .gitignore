@@ -2,7 +2,7 @@
 *
 !*/
 !/.gitignore
-!/LICENSE
+!/LICENSING.md
 !/README.md
 !/firmware/keymap/config.h
 !/firmware/keymap/hooks.h
@@ -34,9 +34,9 @@
 !/via/verify.py
 !/ATTRIBUTION.md
 !/CONTRIBUTING.md
-!/LICENSES/GPL-2.0-or-later.txt
-!/LICENSES/GPL-3.0-only.txt
-!/LICENSES/MIT.txt
+!/LICENSE-GPL
+!/docs/reference/GPL-3.0-only.txt
+!/LICENSE-MIT
 !/host/linux/README.md
 !/host/linux/mock_wispr.py
 !/host/linux/test_flow.py

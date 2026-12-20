@@ -1,8 +1,8 @@
 # Starcoil
 
-**MIT for independent tools and profiles · GPL for QMK firmware**
+**[MIT](LICENSE-MIT)** for independent tools and profiles · **[GPL-2.0-or-later](LICENSE-GPL)** for QMK firmware and its native tests
 
-[Stardoc](https://stardoc.synaptogenesis.dev/) · [License map](LICENSE) · [Credits](ATTRIBUTION.md) · [Adding GPL modules](CONTRIBUTING.md) · [Linux voice control](host/linux/README.md)
+[Stardoc](https://stardoc.synaptogenesis.dev/) · [Licenses by component](LICENSING.md) · [Credits](ATTRIBUTION.md) · [Adding GPL modules](CONTRIBUTING.md) · [Linux voice control](host/linux/README.md)
 
 A modular QMK keymap and optional VIA controls for the **Keychron K10 Max ANSI RGB**. Circle moves the board between USB and its 2.4 GHz receiver. Triangle silences the switches while changing a cap. The dedicated screenshot key adapts to the link. Three example text shortcuts keep their case when a modifier is held.
 
@@ -63,6 +63,6 @@ The sample text is compiled into the firmware. Never embed a secret. Keep person
 
 When adding a feature, give it one location in the table, wire its hooks once, and add a focused check to [the native tests](tests/hooks.c) or [the profile tests](via/test_verify.py). Run the full build and both test sets. Update the explicit source allowlist only for reviewed files. Keep physical tests distinct from simulation results.
 
-The QMK-derived firmware retains the upstream notices and [GPL license](LICENSES/GPL-2.0-or-later.txt). The external Keychron checkout and its submodules retain their respective licenses.
+The QMK-derived firmware retains the upstream notices and [GPL license](LICENSE-GPL). The external Keychron checkout and its submodules retain their respective licenses.
 
 See [sources, credits and reuse policy](ATTRIBUTION.md) for the exact upstream files and license boundaries.

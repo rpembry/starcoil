@@ -24,10 +24,17 @@ static bool fit_chord_active(void) {
 // while QMK continues tracking the physical matrix. Never strand a previous
 // press by swallowing its release. Catch simultaneous presses on entry too.
 bool should_process_keypress(void) {
-    static bool previously_down;
+    static bool previously_down, triangle_down;
     const bool  was_idle = !previously_down;
+    const bool  triangle = matrix_is_on(0, 18);
+    const bool  pressed  = triangle && !triangle_down;
+    triangle_down        = triangle;
     previously_down      = fit_any_down(false);
-    if (!fitting && was_idle && matrix_is_on(0, 18) && !fit_chord_active()) {
+    // A fresh debounced tap restarts the same countdown, even with a cap
+    // held down. Preserve the lighting saved on entry and swallow both edges.
+    if (fitting && pressed) {
+        fit_started = last_contact = timer_read32();
+    } else if (!fitting && was_idle && pressed && !fit_chord_active()) {
         fit_started = last_contact = timer_read32();
         fitting                    = true;
         glint_led                  = NO_LED;

@@ -130,15 +130,27 @@ int main(void){
         tap(0,18,false);
         assert(fitting && glint_led==NO_LED);
         int count=0;
+        uint32_t renewed=start;
         for(unsigned row=0;row<6;++row)for(unsigned col=0;col<20;++col){
             if(g_led_config.matrix_co[row][col]==NO_LED)continue;
             tick(++count+start);tap(row,col,false);
+            if(row==0 && col==18) renewed=now;
+            assert(fit_started==renewed);
         }
         assert(count==108 && actions==before && transport_changes==0 && mac_shots==0);
-        tick(start+15000); assert(!fitting && enabled && rgb_mode==11);
-        // Start a fresh lock so the full pulse train can be sampled from ms 0.
-        start=now=(t==2?UINT32_MAX-7000:now);tap(0,18,false);check_blink_train(start);
-        tick(start+15000);assert(!fitting && enabled && rgb_mode==11);
+        tick(start+15000);assert(fitting);
+        tick(renewed+15000);assert(!fitting && enabled && rgb_mode==11);
+
+        // Restart from amber, then restart again just before the new timeout.
+        start=now=(t==2?UINT32_MAX-14000:now);
+        tap(0,18,false);
+        tick(start+12000);assert(!rgb_matrix_indicators_user() && rgb(17,184,76,4));
+        tap(0,18,false);assert(!rgb_matrix_indicators_user() && rgb(17,64,148,178));
+        tick(start+15000);assert(fitting);
+        tick(start+26999);assert(fitting);
+        tap(0,18,false);
+        check_blink_train(start+26999);
+        tick(start+41999);assert(!fitting && enabled && rgb_mode==11 && actions==before);
         tap(2,4,true);
     }
     // Hold a shortcut key over timeout. Bouncing raw contact at 15 s
@@ -157,6 +169,13 @@ int main(void){
     // A held triangle must not retrigger the timer or leak a release.
     now=0;assert(!transition(0,18,true));tick(20000);assert(fitting);
     assert(!transition(0,18,false));tick(20025);assert(!fitting);
+    // A cap being fitted may still be down. Renew through the all-clear
+    // guard, even if the first timer elapsed. A held triangle never repeats.
+    now=0;tap(0,18,false);tick(14999);assert(!transition(2,19,true));
+    tick(15010);assert(!transition(0,18,true));assert(fit_started==15010);
+    tick(16000);assert(!transition(2,19,false));tap(0,17,false);
+    tick(29000);assert(!transition(0,18,false));assert(fit_started==15010);
+    tick(30009);assert(fitting);tick(30010);assert(!fitting && rgb_mode==11);
     // First-scan concurrent macro key and triangle are both discarded.
     now=0;mat[0]=raw_matrix[0]=(1u<<18)|(1u<<19);
     assert(!should_process_keypress());assert(fitting);
@@ -170,8 +189,8 @@ int main(void){
     // Lighting-off and low-battery paths, plus glint coverage.
     enabled=false;brightness=15;now=0;tap(0,18,false);assert(enabled);
     assert(rgb_mode==RGB_MATRIX_SOLID_COLOR && !rgb_matrix_indicators_user() && rgb(20,8,88,120));
-    check_blink_train(0);
-    tick(15000);assert(!enabled && brightness==15 && rgb_mode==11);
+    tick(12000);tap(0,18,false);check_blink_train(12000);
+    tick(27000);assert(!enabled && brightness==15 && rgb_mode==11);
     tap(1,17,true);assert(glint_led==NO_LED);
     battery_low=true;mode=TRANSPORT_P2P4;now=0;tap(0,18,false);assert(!enabled && fitting);
     assert(rgb_matrix_indicators_user());tick(15000);assert(!enabled && !fitting);
